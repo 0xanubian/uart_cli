@@ -34,7 +34,7 @@ void exti_init() {
     EXTI->IMR |= EXTI_IMR_IM0;
 
     /* set the priority for the interrupt */
-    NVIC_SetPriority(EXTI0_IRQn, 3);
+    NVIC_SetPriority(EXTI0_IRQn, 4);
     NVIC_EnableIRQ(EXTI0_IRQn);
 }
 
@@ -49,3 +49,33 @@ void EXTI0_IRQHandler() {
         uart_puts("\r\n->");
     }
 }
+
+void timer_init() {
+    /* enable the clock signal for TIM2 */
+    RCC->APB1ENR |= RCC_APB1ENR_TIM2EN;
+
+    /* 
+     * set prescalar and auto reload register to get 0.1 ms resolution and 
+     * 200 ticks 
+     */
+    TIM2->PSC = 8399u;
+    TIM2->ARR = 199u;
+
+    /* enable OPM */
+    TIM2->CR1 |= TIM_CR1_OPM;
+
+    /* enable UIE bit : it enables update interrupt */
+    TIM2->DIER |= TIM_DIER_UIE;
+
+    /* set the update generation bit in EGR to reset the counter */
+    TIM2->EGR |= TIM_EGR_UG;
+
+    /* clear UIF otherwise firmware will fire an interrupt after boot */
+    TIM2->SR &= ~(TIM_SR_UIF_Msk);
+
+    /* set priority and enable interrupt */
+    NVIC_SetPriority(TIM2_IRQn, 3);
+    NVIC_EnableIRQ(TIM2_IRQn);
+}
+
+
