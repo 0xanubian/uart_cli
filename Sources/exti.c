@@ -74,6 +74,12 @@ void timer_init() {
     /* clear UIF otherwise firmware will fire an interrupt after boot */
     TIM2->SR &= ~(TIM_SR_UIF_Msk);
 
+    /* 
+     * there was a bug that the timer handler was firng at the boot time 
+     * to fix i cleared the pending bit at the initialising time
+     */
+    NVIC_ClearPendingIRQ(TIM2_IRQn);
+
     /* set priority and enable interrupt */
     NVIC_SetPriority(TIM2_IRQn, 3);
     NVIC_EnableIRQ(TIM2_IRQn);
@@ -95,5 +101,5 @@ void TIM2_IRQHandler() {
     utoa(btn_pressed_counter, buf, 10);
     uart_puts("EXTI button pressed... button pressed counter: ");
     uart_puts(buf);
-    uart_puts("\r\n->");
+    uart_puts("\r\n-> ");
 }

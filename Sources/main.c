@@ -11,6 +11,7 @@ int main(void)
     systick_init();
     uart_init();
     exti_init();
+    timer_init();
     led_init();
 
     char line[MAX_SIZE];
