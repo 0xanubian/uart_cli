@@ -40,13 +40,14 @@ void exti_init() {
 
 void EXTI0_IRQHandler() {
     if (EXTI->PR & EXTI_PR_PR0) {
+        /* clear the pending bit */
         EXTI->PR = EXTI_PR_PR0;
-        btn_pressed_counter++;
 
-        utoa(btn_pressed_counter, buf, 10);
-        uart_puts("EXTI button pressed... button pressed counter: ");
-        uart_puts(buf);
-        uart_puts("\r\n->");
+        /* mask the exti line 0 to stop accepting any interrupt */
+        EXTI->IMR &= ~(EXTI_IMR_IM0);
+
+        /* start the timer */
+        TIM2->CR1 |= TIM_CR1_CEN;
     }
 }
 
@@ -78,4 +79,21 @@ void timer_init() {
     NVIC_EnableIRQ(TIM2_IRQn);
 }
 
+void TIM2_IRQHandler() {
+    /* clear UIF to prevent repeated hanlder fire */
+    TIM2->SR &= ~(TIM_SR_UIF_Msk);
 
+    /* is the pin still low then increment the counter */
+    if ((GPIOB->IDR & GPIO_IDR_ID0_Msk) == 0) btn_pressed_counter++;
+
+    /* clear pending bit of exti line */
+    EXTI->PR = EXTI_PR_PR0;
+
+    /* unmask the exti line */
+    EXTI->IMR |= EXTI_IMR_IM0;
+
+    utoa(btn_pressed_counter, buf, 10);
+    uart_puts("EXTI button pressed... button pressed counter: ");
+    uart_puts(buf);
+    uart_puts("\r\n->");
+}
