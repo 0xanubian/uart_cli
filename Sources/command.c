@@ -7,15 +7,16 @@
 #include "command.h"
 #include "uart.h"
 #include "exti.h"
+#include "adc.h"
 
 // table for command dispatch and iteration
 const struct cmd_entry handler_table[] = {
     {"help", "print the help message", help_handler},
-    {"led", "turn the internal led on or off", led_handler},
+    {"led", "turn the internal led on or off. Syntax: led on OR led off", led_handler},
     {"echo", "echo or print a word", echo_handler},
     {"btnc", "prints the button pressed counter. Press the button on the breadboard to increase its counter", btn_handler},
     {"uptime", "prints the time since which the program has been running", uptime_handler},
-    {"adc", "does something with adc.... to be implemented", adc_handler},
+    {"adc", "read data from a trimpot. Syntax: adc read", adc_handler},
 };
 
 // no of commands
@@ -111,8 +112,21 @@ int uptime_handler(int argc, char *argv[]) {
 
 // handler for adc command
 int adc_handler(int argc, char *argv[]) {
-    uart_puts("sorry... to be implemented\r\n");
-    return 0;
+    if (argc != 2) {
+        uart_puts("too many or too few arguments. USAGE: adc read\r\n");
+        return -1;
+    }
+
+    if (strcmp(argv[1], "read") == 0) {
+        adc_read();
+        uart_puts("adc read value: ");
+        uart_puts(adc_data_str);
+        uart_puts("\r\n");
+        return 0;
+    }
+
+    uart_puts("Wrong syntax... try: adc read\r\n");
+    return -1;
 }
 
 // tokenize the line entered by user and fills the command struct

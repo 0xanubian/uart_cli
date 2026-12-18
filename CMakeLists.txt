@@ -54,6 +54,7 @@ set (PROJECT_SOURCES
 	Sources/sysmem.c
     Sources/system_stm32f4xx.c
 
+    Sources/adc.c
     Sources/uart.c
     Sources/command.c
     Sources/init.c

@@ -4,6 +4,7 @@
 #include "uart.h"
 #include "exti.h"
 #include "init.h"
+#include "adc.h"
 
 int main(void)
 {
@@ -13,6 +14,7 @@ int main(void)
     exti_init();
     timer_init();
     led_init();
+    adc_init();
 
     char line[MAX_SIZE];
     char *msg = "uart cli.... enter your command\r\n";
