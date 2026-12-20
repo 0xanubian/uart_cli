@@ -3,7 +3,6 @@
 #include "stm32f4xx.h"
 #include <adc.h>
 
-volatile uint32_t adc_data;
 char adc_data_str[16] = {0};
 
 void adc_init(void) {
@@ -53,9 +52,10 @@ void adc_read(void) {
     }
 
     /* read the dr register of adc1 */
-    adc_data = ADC1->DR;
+    uint32_t adc_data = ADC1->DR;
 
-    /* convert the data to string to print through UART */
-    snprintf(adc_data_str, sizeof(adc_data_str), "%lu", adc_data);
+    /* convert the data to float and then to string to print through UART */
+    float volt = (adc_data * 3.3f) / 4095.0f;
+    snprintf(adc_data_str, sizeof(adc_data_str), "%f volts", volt);
     return;
 }
