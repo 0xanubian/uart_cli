@@ -3,6 +3,7 @@
 An interrupt-driven UART CLI tool for the `STM32F401CCU6` ("Black Pill"), written **entirely in register level (with no HAL, no LL, only CMSIS device headers)**. A serial terminal on the PC talks to the board (using `FT232RL`): you type commands, the firmware parses them and executes the command and prints the output on screen. It can control the onboard-LED, reports uptime, reads a potentiometer through the ADC, counts the number of times the EXTI button is pressed (implemented with a debouncing logic).
 
 ![working demo vide](docs/uart.gif)
+
 *the two frames may seem out of sync. For a better demo build and run on you own machine. This is not a very accurate representation*
 
 ## Specifications
