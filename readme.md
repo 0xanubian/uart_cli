@@ -43,7 +43,7 @@ An interrupt-driven UART CLI tool for the `STM32F401CCU6` ("Black Pill"), writte
 | UART1       | baud rate: 115200, 8 data-bits, 0 parity bit, 1 stop bit<br>`TX`: `PA9` and `RX`: `PA10`, `RXNE` and `TXE` enabled | to communicate with the console |
 | ADC1        | channel 1 on `PA1`, 84 cycles sampling time, ADC clock: PCLK/4, 12 bit                                             | to read trimpot's potential     |
 | GPIO-LED    | `PC13`, push-pull output, active low                                                                               | to control LED output           |
-| EXTI button | `PB0`, input with pull down, interrupt at falling edge                                                             | button pressed count            |
+| EXTI button | `PB0`, pull up mode, interrupt at falling edge                                                             | button pressed count            |
 | TIMx        | one pulse mode, period: 20ms                                                                                       | for button debouncing logic     |
 | SysTick     | 1ms tick                                                                                                           | to count uptime since reset     |
 | NVIC        | see priority table below                                                                                           | interrupt setup                 |
